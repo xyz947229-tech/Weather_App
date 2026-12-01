@@ -1,0 +1,96 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather App</title>
+
+    <link rel="stylesheet" href="{% static 'weather_App/style.css' %}?v=2">
+</head>
+
+<body>
+
+    <!-- Top Hero Section -->
+
+    <section class="hero"
+        {% if city_image %}
+        style="background-image: url('{{ city_image }}');"
+        {% endif %}>
+
+        <h1>WEATHER APP</h1>
+
+        <!-- Search Form -->
+
+        <form method="POST" class="search-form">
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="city"
+                placeholder="SEARCH CITY"
+                required
+            >
+
+            <button type="submit">SEARCH</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- Weather Details Section -->
+
+    <section class="weather-details">
+
+        <h2>WEATHER DETAILS</h2>
+
+        <div class="details-content">
+
+            <!-- Temperature and City -->
+
+            <div class="weather-left">
+
+                <h3>{{ temp }}&#176;C</h3>
+
+                <p class="city-name">{{ city }}</p>
+
+            </div>
+
+
+            <!-- Weather Icon and Condition -->
+
+            <div class="weather-right">
+
+                <img
+                    src="https://openweathermap.org/img/wn/{{ icon }}@2x.png"
+                    alt="Weather icon"
+                >
+
+                <p>{{ description }}</p>
+
+                <p>{{ day }}</p>
+
+            </div>
+
+        </div>
+
+        <div class="divider"></div>
+
+        {% if exception_occurred %}
+
+        <p class="error-message">
+            Unable to fetch weather information. Showing default data for Indore.
+        </p>
+
+        {% endif %}
+
+    </section>
+
+</body>
+</html>
