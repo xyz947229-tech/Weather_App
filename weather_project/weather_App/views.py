@@ -1,14 +1,18 @@
 import os
 import datetime
+from pathlib import Path
 
 import requests
 from django.shortcuts import render
 from dotenv import load_dotenv
 
-load_dotenv()
+# Look for .env in the project folder (next to manage.py)
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 WEATHER_API_KEY = os.getenv("WEATHER_API_KEY")
 UNSPLASH_ACCESS_KEY = os.getenv("UNSPLASH_ACCESS_KEY")
+
+
 
 
 def get_city_image(city):
